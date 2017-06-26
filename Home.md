@@ -65,12 +65,6 @@ source1:
   # Example parameters to set (the default settings are using the ros topics starting with /camera/....) 
   #  
   parameters:
-    #rgb_frame_id: camera_rgb_optical_frame
-    #rgb_image_topic: camera_rgb_image_rect_color
-    #rgb_camera_info: camera_rgb_camera_info
-    #depth_image_topic: camera_depth_registered_image_rect
-    #depth_camera_info: camera_depth_registered_camera_info
-    #
     #crop_enabled: True
     #x_min: -0.4
     #x_max: 0.4
@@ -78,8 +72,6 @@ source1:
     #y_max: 0.2
     #z_min: 0.3
     #z_max: 1.5
-    # or again for the camera:
-    #rgb_frame_id: camera_rgb_optical_frame
     rgb_image_topic: '/camera/color/image_raw'
     rgb_camera_info: '/camera/color/camera_info'
     depth_image_topic: '/camera/depth/image_raw'
