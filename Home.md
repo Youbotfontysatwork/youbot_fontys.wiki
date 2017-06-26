@@ -175,7 +175,7 @@ Depending on the choice you made of using the referee box on the remote machine 
 
 Notice: During the competition the robot cannot have it's own server, the robot is obliged to be connected to the referee box server provided by the competition. In theory the referee box CLIENT should not be run on a remote machine but on the robot itself. Nevertheless for testing the referee box client can be running on a remote machine but only if the atwork_refbox_com package is installed in both the robot and the remote computer.  
 
-## Using the Youbot
+## Interface
 The interface should be used o e different PC that is connected to the master PC of the Youbot. The inter face can be cloned to the catkin_ws/src:
 > git clone https://github.com/BasB1/youbot_interface
 
@@ -183,3 +183,18 @@ How the interface works is discribed on the github: https://github.com/BasB1/you
 Using the interface is simple: first of you can use the interface while mapping or after mapping. Its important that there is a map transform and a baselink transform, else the interface will not start. Also the fixed frame in RVIZ should be set to map.
 
 ## Using the Youbot
+# Mapping
+Before using the Youbot it needs a map of its environments. Without a map global planning is not possible. Before mapping the Youbot should be placed on the starting position. This makes the interpretation of the coordinates easier. On the Youbot PC run:
+> roslaunch youbot_navigation_global 2dslam.launch
+
+And on the remote PC run:
+> roslaunch nav_marker nav_marker.launch
+> rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+
+The second command starts the controll of the Youbot. Make shure the speed is set to ~0.2m/s!
+After mapping you can run:
+> rosrun map_server map_saver -f home/Youbot/catkin_ws/src/youbot_fontys/youbot_launch/map/[your_map]
+
+# Navigating
+# Manipulation
+#Competition
