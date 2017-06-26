@@ -1,0 +1,178 @@
+# Welcome to the Fontys@Work wiki!
+This wiki contains all the instructions for installation and documentation for the Fontys@Work Youbot team. 
+
+## Index
+* Installation
+* Manipulation
+* Vision
+* Referee box communication
+* Using the Youbot
+
+### Installation
+This process should be done on the PC which will be connected with the Youbot.
+Installing the git is straight forward.
+Navigate to your catkin_ws/src and run
+> $ git clone https://github.com/Youbotfontysatwork/youbot_fontys
+
+Cd back to the catkin_ws dir and run
+> $ catkin_make
+
+Now install MoveIt!
+> $ sudo apt-get install ros-indigo-moveit
+
+> $ source /opt/ros/indigo/setup.bash
+
+And ORK
+> $ sudo apt-get install ros-indigo-object-recognition-core
+
+Make sure the following packages are installed as well, if not, run:
+> $ sudo apt-get install ros-indigo-object-recognition-ros
+
+> $ sudo apt-get install ros-indigo-object-recognition-tabletop
+
+> $ sudo apt-get install ros-indigo-object-recognition-msgs
+
+> $ sudo apt-get install ros-indigo-object-recognition-reconstruction
+
+For more information on ORK and MoveIt! you can go to:
+http://wg-perception.github.io/object_recognition_core/
+http://moveit.ros.org/
+
+Make sure AMCL and Gmapping are installed, if not, run:
+> $ sudo apt-get install ros-indigo-amcl
+
+> $ sudo apt-get install ros-indigo-slam-gmapping
+
+The Youbot uses a BlasterX Senz3D camera for vision. To make the camera work well with this system we need to install the realsense packages:
+> $ sudo apt-get install ros-indigo-realsense-camera
+
+> $ wget -O enable_kernel_sources.sh http://bit.ly/en_krnl_src
+
+> $ bash ./enable_kernel_sources.sh
+
+> $ sudo apt-get update
+
+CD to /opt/ros/indigo/share/object_recognition_tabletop/conf and run
+> $ sudo gedit detection.object.ros.ork
+
+Now copy and paste the entire file with the following:
+```
+source1:
+  type: RosKinect
+  module: 'object_recognition_ros.io'
+  #
+  # Example parameters to set (the default settings are using the ros topics starting with /camera/....) 
+  #  
+  parameters:
+    #rgb_frame_id: camera_rgb_optical_frame
+    #rgb_image_topic: camera_rgb_image_rect_color
+    #rgb_camera_info: camera_rgb_camera_info
+    #depth_image_topic: camera_depth_registered_image_rect
+    #depth_camera_info: camera_depth_registered_camera_info
+    #
+    #crop_enabled: True
+    #x_min: -0.4
+    #x_max: 0.4
+    #y_min: -1.0
+    #y_max: 0.2
+    #z_min: 0.3
+    #z_max: 1.5
+    # or again for the camera:
+    #rgb_frame_id: camera_rgb_optical_frame
+    rgb_image_topic: '/camera/color/image_raw'
+    rgb_camera_info: '/camera/color/camera_info'
+    depth_image_topic: '/camera/depth/image_raw'
+    depth_camera_info: '/camera/depth/camera_info'
+
+sink1:
+  type: TablePublisher
+  module: 'object_recognition_tabletop'
+  inputs: [source1]
+
+sink2:
+  type: Publisher
+  module: 'object_recognition_ros.io'
+  inputs: [source1]
+
+
+pipeline1:
+  type: TabletopTableDetector
+  module: 'object_recognition_tabletop'
+  inputs: [source1]
+  outputs: [sink1]
+  parameters:
+    table_detector:
+        min_table_size: 4000
+        plane_threshold: 0.01
+    #clusterer:
+    #    table_z_filter_max: 0.35
+    #    table_z_filter_min: 0.025
+
+pipeline2:
+  type: TabletopObjectDetector
+  module: 'object_recognition_tabletop'
+  inputs: [source1, pipeline1]
+  outputs: [sink2]
+  parameters:
+    object_ids: 'all'
+    tabletop_object_ids: 'REDUCED_MODEL_SET'
+    db:
+      type: CouchDB
+      root: http://localhost:5984
+      collection: object_recognition
+```
+
+You can change the rgb and depth topics to whatever topic you need ORK to subscribe to.
+
+## Manipulation
+This project uses MoveIt! for controlling the arm. To test or use just the arm run:
+> $ roslaunch youbot_launch youbot_arm_only.launch
+
+More information about programming the move_group in python can be found at: http://docs.ros.org/hydro/api/pr2_moveit_tutorials/html/planning/scripts/doc/move_group_python_interface_tutorial.html
+(Altough the arm_state.py can also be used as an example)
+
+## Vision
+Running the vision is a little bit more complicated. To add objects to the server and run the tabletop node you can go to: http://wg-perception.github.io/ork_tutorials/tutorial02/tutorial.html
+Make sure the camera is running as well:
+> $ roslaunch realsense_camera sr300_nodelet_default.launch
+
+## Referee box communication
+For running the referee box communication on the robot it is first important to clone the atwork_refbox_com in your source directory to unable the protobuff communication libraries and the at_work messages library for your system to be able to read all communication messages in relation with the referee box.
+
+> cd <catkin_workspace>/src
+
+> git clone https:://github.com/industrial-robotics/atwork_refbox_comm.git
+
+> cd atwork_refbox_comm
+
+> git submodule init
+
+> git submodule update
+
+There are two ways to use the referee box, this application does not work inside the ROS system. The referee box communicates via the server with the referee client which is the link between the protobuff communication and the ROS communication, the link between the referee box and the rest of the robot applications. For the referee box communication to be operational in the atwork_refbox_ros_client/launch directory, it is compulsory to adjust the parameters of the referee client launch file.  The referee box can or be used on the same machine as the robot or on a remote machine. This can be set with the following boolean parameter:
+```
+  <param name="remote_refbox" type="bool" value="false"/>
+        <param name="host_name" type="string" value="localhost"/>
+```
+ Make sure that the IP address you are using is set, and that the communication bus is also in aggregation with the configuration of the referee box:
+```
+ <!-- refree box port when it is running on remote machine as client -->
+        <param name="public_port" type="int" value="4444"/>
+
+        <!-- refree box ports when it is running on same machine as client -->
+        <param name="refbox_send_port" type="int" value="4444"/>
+        <param name="refbox_recv_port" type="int" value="4445"/>
+
+        <!-- client/team port when refbox is running on remote machine -->
+        <param name="team_port" type="int" value="4446"/>
+
+        <!-- client/team port when refbox is running on same machine -->
+        <param name="team_recv_port" type="int" value="4446"/>
+        <param name="team_send_port" type="int" value="4447"/>
+```
+Depending on the choice you made of using the referee box on the remote machine or not, not every setting is relevant to fill in, one parameter is for the data buses when it is running remotely and some are relevant when it is not. 
+
+Notice: During the competition the robot cannot have it's own server, the robot is obliged to be connected to the referee box server provided by the competition. In theory the referee box CLIENT should not be run on a remote machine but on the robot itself. Nevertheless for testing the referee box client can be running on a remote machine but only if the atwork_refbox_com package is installed in both the robot and the remote computer.  
+
+
+## Using the Youbot
