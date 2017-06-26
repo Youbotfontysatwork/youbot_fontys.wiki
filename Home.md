@@ -194,13 +194,17 @@ And on the remote PC run:
 The second command starts the controll of the Youbot. Make shure the speed is set to ~0.2m/s!
 After mapping you can run:
 > $ rosrun map_server map_saver -f home/Youbot/catkin_ws/src/youbot_fontys/youbot_launch/map/[your_map]
-```XML
-<node name="map_server" pkg="map_server" type="map_server" args="$(find youbot_launch)/map/[your_map].yaml" />
-```
-You can do this in the youbot_competition.launch file aswell.
 
 ## Navigating
 To run the navigation we need to change the stndard map first. Open the youbot_slam.launch file in the youbot_launch/launch map and change the name of the map to the new map in line 11.
+```XML
+<node name="map_server" pkg="map_server" type="map_server" args="$(find youbot_launch)/map/[your_map].yaml" />
+```
+You can do this in the youbot_competition.launch file as well.
+After editing the maps name you can launch the launch file and start navigating the Youbot (either through the interface or the ref box).
 
-## Manipulation
 ## Competition
+Running:
+> $ roslaunch youbot_launch youbot_competition.launch
+
+will put the Youbot in competition mode. Make sure that the ref box is sending a test when you run this launch file. 
