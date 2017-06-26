@@ -167,6 +167,12 @@ Depending on the choice you made of using the referee box on the remote machine 
 
 Notice: During the competition the robot cannot have it's own server, the robot is obliged to be connected to the referee box server provided by the competition. In theory the referee box CLIENT should not be run on a remote machine but on the robot itself. Nevertheless for testing the referee box client can be running on a remote machine but only if the atwork_refbox_com package is installed in both the robot and the remote computer.  
 
+To launch the referee box client here are the following commands:
+
+> cd [workspace]/src/atwork_refbox_ros_client/ros/launch/
+
+> roslaunch robot_example_ros.launch
+
 ## Interface
 The interface should be used o e different PC that is connected to the master PC of the Youbot. The inter face can be cloned to the catkin_ws/src:
 > $ git clone https://github.com/BasB1/youbot_interface
