@@ -179,10 +179,12 @@ The interface should be used o e different PC that is connected to the master PC
 
 > $ git clone https://github.com/BasB1/youbot_interface
 
-How the interface works is discribed on the github: https://github.com/BasB1/youbot_interface.
-Using the interface is simple: first of you can use the interface while mapping or after mapping. Its important that there is a map transform and a baselink transform, else the interface will not start. Also the fixed frame in RVIZ should be set to map.
+How the interface works is described on the github: https://github.com/BasB1/youbot_interface.
+Using the interface is simple: first of you can use the interface while mapping or after mapping. Its important that there is a map transform (which will be published by gmapping or AMCL) and a base_link transform, else the interface will not start.
 
 # Using the Youbot
+Make sure that the Youbot PC and the remote PC are connected. To do this you can create a wireless network from the Youbot PC. Select the "youbot" profile and start the network. he remote PC should be connected to the "youbot" network as well. 
+
 ## Mapping
 Before using the Youbot it needs a map of its environment. Without a map global planning is not possible. Before mapping the Youbot should be placed on the starting position. This makes the interpretation of the coordinates easier. On the Youbot PC run:
 > $ roslaunch youbot_launch youbot_slam.launch
