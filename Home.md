@@ -174,7 +174,9 @@ To launch the referee box client here are the following commands:
 > roslaunch robot_example_ros.launch
 
 ## Interface
-The interface should be used o e different PC that is connected to the master PC of the Youbot. The inter face can be cloned to the catkin_ws/src:
+The interface should be used o e different PC that is connected to the master PC of the Youbot. The inter face can be cloned to the <catkin_workspace>/src:
+> $ cd <catkin_workspace>/src
+
 > $ git clone https://github.com/BasB1/youbot_interface
 
 How the interface works is discribed on the github: https://github.com/BasB1/youbot_interface.
@@ -186,7 +188,8 @@ Before using the Youbot it needs a map of its environments. Without a map global
 > $ roslaunch youbot_launch youbot_slam.launch
 
 And on the remote PC run:
-> $ roslaunch nav_marker nav_marker.launch
+> $ roslaunch youbot_interface nav_marker.launch
+
 > $ rosrun teleop_twist_keyboard teleop_twist_keyboard.py
 
 The second command starts the controll of the Youbot. Make shure the speed is set to ~0.2m/s!
