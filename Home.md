@@ -26,7 +26,13 @@ Now install MoveIt!
 And ORK
 > $ sudo apt-get install ros-indigo-object-recognition-core
 
-Make sure the following packages are installed as well, if not, run:
+Make sure the following packages are installed as well:
+* ros-indigo-object-recognition-ros
+* ros-indigo-object-recognition-tabletop
+* ros-indigo-object-recognition-msgs
+* ros-indigo-object-recognition-reconstruction
+
+If not, run:
 > $ sudo apt-get install ros-indigo-object-recognition-ros
 
 > $ sudo apt-get install ros-indigo-object-recognition-tabletop
