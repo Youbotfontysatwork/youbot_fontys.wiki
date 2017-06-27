@@ -184,7 +184,7 @@ Using the interface is simple: first of you can use the interface while mapping 
 
 # Using the Youbot
 ## Mapping
-Before using the Youbot it needs a map of its environments. Without a map global planning is not possible. Before mapping the Youbot should be placed on the starting position. This makes the interpretation of the coordinates easier. On the Youbot PC run:
+Before using the Youbot it needs a map of its environment. Without a map global planning is not possible. Before mapping the Youbot should be placed on the starting position. This makes the interpretation of the coordinates easier. On the Youbot PC run:
 > $ roslaunch youbot_launch youbot_slam.launch
 
 And on the remote PC run:
