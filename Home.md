@@ -183,7 +183,7 @@ How the interface works is described on the github: https://github.com/BasB1/you
 Using the interface is simple: first of you can use the interface while mapping or after mapping. Its important that there is a map transform (which will be published by gmapping or AMCL) and a base_link transform, else the interface will not start.
 
 # Using the Youbot
-Make sure that the Youbot PC and the remote PC are connected. To do this you can create a wireless network from the Youbot PC. Select the "youbot" profile and start the network. he remote PC should be connected to the "youbot" network as well. 
+Make sure that the Youbot PC and the remote PC are connected. To do this you can create a wireless network from the Youbot PC. Select the "youbot" profile and start the network. The remote PC should be connected to the "youbot" network as well. 
 
 ## Mapping
 Before using the Youbot it needs a map of its environment. Without a map global planning is not possible. Before mapping the Youbot should be placed on the starting position. This makes the interpretation of the coordinates easier. On the Youbot PC run:
