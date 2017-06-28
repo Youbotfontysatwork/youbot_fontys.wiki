@@ -137,9 +137,9 @@ Make sure the camera is running as well:
 
 ## Referee box communication
 
-The referee box communication is made up of 2 components: the referee box giving the tasks, and the referee box client (application of the robot).
+The referee box communication is made up of 2 components: the referee box giving the tasks, and the referee box client (application of the robot). Information about how to implement the referee box can be found on the following github: https://github.com/industrial-robotics/atwork_central_factory_hub.
 
-For running the referee box communication on the robot it is first important to clone the atwork_refbox_com in your source directory to unable the protobuff communication libraries and the at_work messages library for your system to be able to read all communication messages in relation with the referee box.
+For running the referee box client for the robot it is first important to clone the atwork_refbox_com in your source directory to unable the protobuff communication libraries and the at_work messages library for your system to be able to read all communication messages in relation with the referee box.
 
 > cd <catkin_workspace>/src
 
@@ -177,12 +177,22 @@ Afterwards to check whether the applied changes solved the issue.
 
 > catkin_make
 
-There are two ways to use the referee box, this application does not work inside the ROS system. The referee box communicates via the server with the referee client which is the link between the protobuff communication and the ROS communication, the link between the referee box and the rest of the robot applications. For the referee box communication to be operational in the atwork_refbox_ros_client/ros/launch directory, it is compulsory to adjust the parameters of the referee client launch file.  The referee box can or be used on the same machine as the robot or on a remote machine. This can be set with the following boolean parameter:
+There are two ways to use the referee box, this application does not work inside the ROS system. The referee box communicates via the server with the referee client which is the link between the protobuff communication and the ROS communication, the link between the referee box and the rest of the robot applications. For the referee box communication to be operational in the atwork_refbox_ros_client/ros/launch directory, it is compulsory to adjust the parameters of the referee client launch file.  The referee box can or be used on the same machine as the robot or on a remote machine. For both situations an example is shown. This would be an example for configuring the parameters to make it run on the same machine:
 ```
   <param name="remote_refbox" type="bool" value="false"/>
         <param name="host_name" type="string" value="localhost"/>
 ```
- Make sure that the IP address you are using is set, and that the communication bus is also in aggregation with the configuration of the referee box:
+Now an example of when it is running on a remote machine:
+```
+  <param name="remote_refbox" type="bool" value="true"/>
+        <param name="host_name" type="string" value="10.42.0.255"/>
+```
+
+Make sure that the IP address you are using is set in aggregation with the configuration of the referee box in its yalm file (https://github.com/industrial-robotics/atwork_central_factory_hub).
+
+Notice: The variable "host_name" is "localhost" when it is running on the same machine and your actual IP address when used in remotly in a server. The IP address ending with "255" has the peculiarity to allow communication in both ways, highly recommended for a fully functional system, using another ending could block sending data or receiving.
+ 
+Afterwards, the ports need to be configured, also in aggregation with the configuration of the referee box in its yalm file (https://github.com/industrial-robotics/atwork_central_factory_hub) :
 ```
  <!-- refree box port when it is running on remote machine as client -->
         <param name="public_port" type="int" value="4444"/>
@@ -198,7 +208,7 @@ There are two ways to use the referee box, this application does not work inside
         <param name="team_recv_port" type="int" value="4446"/>
         <param name="team_send_port" type="int" value="4447"/>
 ```
-Depending on the choice you made of using the referee box on the remote machine or not, not every setting is relevant to fill in, one parameter is for the data buses when it is running remotely and some are relevant when it is not. 
+Depending on the choice you made of using the referee box on the remote machine or not, only the relevant parameters are read. Therefore no need to remove the parameters of the internal ports when used on the same machine when referee box client is configured to work remotely and vise-versa.
 
 Notice: During the competition the robot cannot have it's own server, the robot is obliged to be connected to the referee box server provided by the competition. In theory the referee box CLIENT should not be run on a remote machine but on the robot itself. Nevertheless for testing the referee box client can be running on a remote machine but only if the atwork_refbox_com package is installed in both the robot and the remote computer.  
 
