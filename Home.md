@@ -258,3 +258,7 @@ Running:
 > $ roslaunch youbot_launch youbot_competition.launch
 
 will put the Youbot in competition mode. Make sure that the ref box is sending a test when you run this launch file. 
+
+## Media
+
+Here is a link to a video showing the run of the youbot going through a basic navigation test with a couple of waypoints: https://youtu.be/RBl9ETxKLMo.
