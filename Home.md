@@ -136,6 +136,9 @@ Make sure the camera is running as well:
 > $ roslaunch realsense_camera sr300_nodelet_default.launch
 
 ## Referee box communication
+
+The referee box communication is made up of 2 components: the referee box giving the tasks, and the referee box client (application of the robot).
+
 For running the referee box communication on the robot it is first important to clone the atwork_refbox_com in your source directory to unable the protobuff communication libraries and the at_work messages library for your system to be able to read all communication messages in relation with the referee box.
 
 > cd <catkin_workspace>/src
@@ -146,9 +149,35 @@ For running the referee box communication on the robot it is first important to 
 
 > git submodule init
 
+Feedback about the submodule being initiated should be given. 
+
 > git submodule update
 
-There are two ways to use the referee box, this application does not work inside the ROS system. The referee box communicates via the server with the referee client which is the link between the protobuff communication and the ROS communication, the link between the referee box and the rest of the robot applications. For the referee box communication to be operational in the atwork_refbox_ros_client/launch directory, it is compulsory to adjust the parameters of the referee client launch file.  The referee box can or be used on the same machine as the robot or on a remote machine. This can be set with the following boolean parameter:
+> cd ..
+
+> catkin_make
+
+Some errors could occur concerning the protocol buffers. Most of the Ubuntu versions already have it built in. What would then be recommended would be to follow the following actions in a terminal, downloading the libraries used by the referee box:
+
+> sudo add-apt-repository ppa:timn/clips
+ 
+> sudo apt-get update
+
+> sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev \
+                      protobuf-compiler libprotobuf-dev libprotoc-dev \
+                      libmodbus-dev \
+                      libglibmm-2.4-dev libgtkmm-3.0-dev libncurses5-dev \
+                      libncursesw5-dev libyaml-cpp-dev libavahi-client-dev git \
+                      libssl-dev libelf-dev mongodb-clients \
+                      mongodb libzmq3-dev
+
+Afterwards to check whether the applied changes solved the issue.
+
+> cd <catkin_workspace>/
+
+> catkin_make
+
+There are two ways to use the referee box, this application does not work inside the ROS system. The referee box communicates via the server with the referee client which is the link between the protobuff communication and the ROS communication, the link between the referee box and the rest of the robot applications. For the referee box communication to be operational in the atwork_refbox_ros_client/ros/launch directory, it is compulsory to adjust the parameters of the referee client launch file.  The referee box can or be used on the same machine as the robot or on a remote machine. This can be set with the following boolean parameter:
 ```
   <param name="remote_refbox" type="bool" value="false"/>
         <param name="host_name" type="string" value="localhost"/>
