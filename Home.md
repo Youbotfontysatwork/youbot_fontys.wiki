@@ -164,12 +164,12 @@ Some errors could occur concerning the protocol buffers. Most of the Ubuntu vers
 > sudo apt-get update
 
 > sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev \
-                      protobuf-compiler libprotobuf-dev libprotoc-dev \
-                      libmodbus-dev \
-                      libglibmm-2.4-dev libgtkmm-3.0-dev libncurses5-dev \
-                      libncursesw5-dev libyaml-cpp-dev libavahi-client-dev git \
-                      libssl-dev libelf-dev mongodb-clients \
-                      mongodb libzmq3-dev
+>                      protobuf-compiler libprotobuf-dev libprotoc-dev \
+>                      libmodbus-dev \
+>                      libglibmm-2.4-dev libgtkmm-3.0-dev libncurses5-dev \
+>                      libncursesw5-dev libyaml-cpp-dev libavahi-client-dev git \
+>                      libssl-dev libelf-dev mongodb-clients \
+>                      mongodb libzmq3-dev
 
 Afterwards to check whether the applied changes solved the issue.
 
