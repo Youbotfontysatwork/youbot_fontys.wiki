@@ -171,6 +171,8 @@ Some errors could occur concerning the protocol buffers. Most of the Ubuntu vers
 >                      libssl-dev libelf-dev mongodb-clients \
 >                      mongodb libzmq3-dev
 
+> sudo apt-get install mongodb-dev boost1.54-all-dev
+
 Afterwards to check whether the applied changes solved the issue.
 
 > cd <catkin_workspace>/
