@@ -43,6 +43,7 @@ If not, run:
 
 For more information on ORK and MoveIt! you can go to:
 http://wg-perception.github.io/object_recognition_core/
+
 http://moveit.ros.org/
 
 Make sure AMCL and Gmapping are installed, if not, run:
