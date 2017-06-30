@@ -262,3 +262,6 @@ will put the Youbot in competition mode. Make sure that the ref box is sending a
 ## Media
 
 Here is a link to a video showing the run of the youbot going through a basic navigation test with a couple of waypoints: https://youtu.be/RBl9ETxKLMo.
+
+## Problems and Issues
+Sometimes things dont work as expected, or dont work at all. Unfortunaly a big part of this github uses existing packages we dont controll or maintain. MoveIt!, ORK, and the navigation stack are out of our controll. But we do know there can be connection issues over the network. There fore we highly recommend you to setup zeroconf: http://wiki.ros.org/zeroconf. This package lets you configure your network once.
