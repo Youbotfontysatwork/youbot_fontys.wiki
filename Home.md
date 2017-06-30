@@ -141,29 +141,29 @@ The referee box communication is made up of 2 components: the referee box giving
 
 For running the referee box client for the robot it is first important to clone the atwork_refbox_com in your source directory to unable the protobuff communication libraries and the at_work messages library for your system to be able to read all communication messages in relation with the referee box.
 
-> cd <catkin_workspace>/src
+> $ cd <catkin_workspace>/src
 
-> git clone https:://github.com/industrial-robotics/atwork_refbox_comm.git
+> $ git clone https:://github.com/industrial-robotics/atwork_refbox_comm.git
 
-> cd atwork_refbox_comm
+> $ cd atwork_refbox_comm
 
-> git submodule init
+> $ git submodule init
 
 Feedback about the submodule being initiated should be given. 
 
-> git submodule update
+> $ git submodule update
 
-> cd ..
+> $ cd ..
 
-> catkin_make
+> $ catkin_make
 
 Some errors could occur concerning the protocol buffers. Most of the Ubuntu versions already have it built in. What would then be recommended would be to follow the following actions in a terminal, downloading the libraries used by the referee box:
 
-> sudo add-apt-repository ppa:timn/clips
+> $ sudo add-apt-repository ppa:timn/clips
  
-> sudo apt-get update
+> $ sudo apt-get update
 
-> sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev \
+> $ sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev \
 >                      protobuf-compiler libprotobuf-dev libprotoc-dev \
 >                      libmodbus-dev \
 >                      libglibmm-2.4-dev libgtkmm-3.0-dev libncurses5-dev \
@@ -171,13 +171,13 @@ Some errors could occur concerning the protocol buffers. Most of the Ubuntu vers
 >                      libssl-dev libelf-dev mongodb-clients \
 >                      mongodb libzmq3-dev
 
-> sudo apt-get install mongodb-dev boost1.54-all-dev
+> $ sudo apt-get install mongodb-dev boost1.54-all-dev
 
 Afterwards to check whether the applied changes solved the issue.
 
-> cd <catkin_workspace>/
+> $ cd <catkin_workspace>/
 
-> catkin_make
+> $ catkin_make
 
 There are two ways to use the referee box, this application does not work inside the ROS system. The referee box communicates via the server with the referee client which is the link between the protobuff communication and the ROS communication, the link between the referee box and the rest of the robot applications. For the referee box communication to be operational in the atwork_refbox_ros_client/ros/launch directory, it is compulsory to adjust the parameters of the referee client launch file.  The referee box can or be used on the same machine as the robot or on a remote machine. For both situations an example is shown. This would be an example for configuring the parameters to make it run on the same machine:
 ```
